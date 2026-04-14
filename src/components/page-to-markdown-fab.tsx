@@ -5,7 +5,6 @@ import { generateMarkdown } from '../lib/generate-markdown';
 import { MarkdownModal } from './markdown-modal';
 
 export const PageToMarkdownFAB: React.FC<PageToMarkdownFABProps> = ({
-  apiEndpoint,
   position = 'bottom-right',
   buttonColor = '#FF6B35',
   iconColor = '#FFFFFF',
@@ -36,12 +35,12 @@ export const PageToMarkdownFAB: React.FC<PageToMarkdownFABProps> = ({
       // Capture page content
       const content = capturePageContent(excludeSelectors);
 
-      // Send to backend
-      const response = await generateMarkdown(content, apiEndpoint);
+      // Convert HTML to Markdown (client-side, instant)
+      const markdownResult = generateMarkdown(content);
 
-      setMarkdown(response.markdown);
+      setMarkdown(markdownResult);
       setIsModalOpen(true);
-      onSuccess?.(response.markdown);
+      onSuccess?.(markdownResult);
     } catch (err) {
       const error = err instanceof Error ? err : new Error('Unknown error');
       setError(error.message);

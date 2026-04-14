@@ -1,7 +1,6 @@
 export { PageToMarkdownFAB } from './components/page-to-markdown-fab';
 export type { 
   PageToMarkdownFABProps, 
-  CapturedContent, 
-  GenerateMarkdownResponse 
+  CapturedContent
 } from './types';
 

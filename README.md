@@ -1,15 +1,15 @@
 # nextjs-page-to-markdown
 
-Convert Next.js pages to AI-ready Markdown with a floating action button (FAB). Click the button, get beautifully formatted Markdown perfect for feeding to AI agents, documentation, or archival.
+Convert Next.js pages to Markdown with a floating action button (FAB). Click the button, get beautifully formatted Markdown perfect for documentation, archival, or feeding to AI agents.
 
 ## Features
 
 - 🎯 **One-Click Conversion** - Floating action button converts any page to Markdown
-- 🤖 **AI-Optimized** - Preserves HTML structure and styles for better AI understanding
+- ⚡ **Instant & Client-Side** - No API calls, no backend required, works offline
 - 📝 **Clean Output** - Removes scripts, nav, footer, but keeps semantic structure
 - 🎨 **Customizable** - Configure colors, position, and behavior
-- ⚡ **Lightweight** - Minimal bundle size, no heavy dependencies
-- 🔒 **Privacy-First** - You control the backend and OpenAI key
+- 🪶 **Lightweight** - Minimal bundle size, uses efficient HTML-to-Markdown conversion
+- 🔒 **Privacy-First** - All processing happens in the browser, no data sent to servers
 
 ## Installation
 
@@ -19,7 +19,7 @@ npm install nextjs-page-to-markdown
 
 ## Quick Start
 
-### 1. Add the FAB to your Next.js app
+### Add the FAB to your Next.js app
 
 ```tsx
 // app/layout.tsx or pages/_app.tsx
@@ -30,25 +30,14 @@ export default function RootLayout({ children }) {
     <html>
       <body>
         {children}
-        <PageToMarkdownFAB apiEndpoint="/api/generate-markdown" />
+        <PageToMarkdownFAB />
       </body>
     </html>
   );
 }
 ```
 
-### 2. Create your backend endpoint
-
-You need to implement a backend API that receives the page content and uses OpenAI to generate Markdown.
-
-**Backend examples coming soon:**
-- Express.js server
-- Firebase Cloud Function
-
-The backend should:
-1. Receive POST request with `{ title, url, html }`
-2. Send to OpenAI API with appropriate prompt
-3. Return `{ markdown, metadata? }`
+That's it! No backend setup required. The conversion happens instantly in the browser.
 
 ## API Reference
 
@@ -56,7 +45,6 @@ The backend should:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `apiEndpoint` | `string` | **Required** | Your backend API endpoint |
 | `position` | `'bottom-right' \| 'bottom-left' \| 'top-right' \| 'top-left'` | `'bottom-right'` | FAB position |
 | `buttonColor` | `string` | `'#FF6B35'` | FAB background color |
 | `iconColor` | `string` | `'#FFFFFF'` | Icon color |
@@ -73,7 +61,6 @@ The backend should:
 
 ```tsx
 <PageToMarkdownFAB
-  apiEndpoint="/api/generate-markdown"
   position="top-right"
   buttonColor="#6366F1"
   iconColor="#FFFFFF"
@@ -85,7 +72,6 @@ The backend should:
 
 ```tsx
 <PageToMarkdownFAB
-  apiEndpoint="/api/generate-markdown"
   excludeSelectors={['.sidebar', '.ad-banner', '#comments']}
 />
 ```
@@ -94,7 +80,6 @@ The backend should:
 
 ```tsx
 <PageToMarkdownFAB
-  apiEndpoint="/api/generate-markdown"
   onSuccess={(markdown) => {
     console.log('Generated markdown:', markdown);
     // Track analytics, show notification, etc.
@@ -109,20 +94,19 @@ The backend should:
 ## How It Works
 
 1. **Capture** - When clicked, the FAB captures the current page's HTML content
-2. **Clean** - Removes scripts, navigation, footers, but preserves structure and styles
-3. **Send** - POSTs the cleaned HTML to your backend API
-4. **Generate** - Your backend uses OpenAI to convert HTML to Markdown
-5. **Display** - Shows the Markdown in a modal with preview
-6. **Download** - Click to download as `.md` file
+2. **Clean** - Removes scripts, navigation, footers, but preserves structure
+3. **Convert** - Uses [Turndown](https://github.com/mixmark-io/turndown) to convert HTML to Markdown (client-side, instant)
+4. **Display** - Shows the Markdown in a modal with preview
+5. **Download** - Click to download as `.md` file
 
 ## Content Capture Details
 
 ### What's Included
 - ✅ Main content HTML structure
-- ✅ CSS classes and inline styles (for AI context)
 - ✅ Semantic HTML tags
 - ✅ Links and text content
 - ✅ Image descriptions (as `[Image: alt text]`)
+- ✅ Headings, lists, tables, code blocks
 
 ### What's Excluded
 - ❌ `<script>` tags
@@ -131,52 +115,12 @@ The backend should:
 - ❌ `<iframe>` elements
 - ❌ Actual image data (only alt text)
 
-## Backend Implementation
-
-Your backend endpoint should:
-
-```typescript
-// Expected request body
-interface Request {
-  title: string;    // Page title
-  url: string;      // Page URL
-  html: string;     // Cleaned HTML content
-}
-
-// Expected response
-interface Response {
-  markdown: string;
-  metadata?: {
-    model?: string;
-    tokensUsed?: number;
-  };
-}
-```
-
-**Example OpenAI Prompt:**
-```
-Convert this webpage content into clean, well-formatted Markdown suitable for AI agents and documentation.
-
-Page URL: [url]
-Page Title: [title]
-
-Content:
-[html]
-
-Requirements:
-- Preserve heading hierarchy
-- Keep links and structure
-- Format lists, code blocks, tables properly
-- Make it clean and readable
-- Return ONLY the markdown
-```
-
 ## Privacy & Security
 
-- ⚠️ **Never expose OpenAI API keys in the frontend**
-- ✅ Always use a backend API to call OpenAI
-- ℹ️ Page content is sent to your backend, then to OpenAI
-- ℹ️ Users should be aware content is processed by OpenAI's API
+- ✅ **100% Client-Side** - All processing happens in the browser
+- ✅ **No API Calls** - No data is sent to any server
+- ✅ **No Backend Required** - Works completely offline
+- ✅ **Privacy-First** - Your content never leaves your device
 
 ## Development
 
@@ -198,8 +142,3 @@ MIT
 ## Contributing
 
 Contributions welcome! Please open an issue or PR.
-
----
-
-**Note:** This package requires you to implement your own backend API endpoint with OpenAI integration. Backend examples coming soon.
-

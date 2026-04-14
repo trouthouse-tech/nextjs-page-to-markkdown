@@ -1,7 +1,4 @@
 export interface PageToMarkdownFABProps {
-  /** API endpoint to send page content to (REQUIRED) */
-  apiEndpoint: string;
-
   /** Position of the FAB button */
   position?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
 
@@ -34,13 +31,5 @@ export interface CapturedContent {
   title: string;
   url: string;
   html: string;
-}
-
-export interface GenerateMarkdownResponse {
-  markdown: string;
-  metadata?: {
-    model?: string;
-    tokensUsed?: number;
-  };
 }
 

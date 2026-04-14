@@ -1,7 +1,7 @@
 {
   "name": "nextjs-page-to-markdown",
   "version": "0.1.0",
-  "description": "Convert Next.js pages to AI-ready Markdown with a floating action button",
+  "description": "Convert Next.js pages to Markdown with a floating action button - client-side, instant, no backend required",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -24,18 +24,20 @@
   "keywords": [
     "nextjs",
     "markdown",
-    "openai",
+    "html-to-markdown",
     "documentation",
-    "ai",
     "converter",
-    "page-to-markdown"
+    "page-to-markdown",
+    "client-side",
+    "turndown"
   ],
   "peerDependencies": {
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
   },
   "dependencies": {
-    "react-markdown": "^9.0.1"
+    "react-markdown": "^9.0.1",
+    "turndown": "^7.1.3"
   },
   "devDependencies": {
     "@types/react": "^18.2.0",
